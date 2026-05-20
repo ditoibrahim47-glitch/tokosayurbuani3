@@ -5,6 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Toko Sayur Bu Ani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style_praktek.css" />
 </head>
 
@@ -16,6 +19,7 @@
       <li><a href="#produk">Produk</a></li>
       <li><a href="#cara-pesan">Cara Pesan</a></li>
       <li><a href="#kontak">Kontak</a></li>
+      <li><button id="btn-keranjang-nav" class="btn-keranjang-nav">🛒 Keranjang <span id="cart-badge" class="badge">0</span></button></li>
     </ul>
   </nav>
 
@@ -50,31 +54,31 @@
           <td>🌿 Bayam Hijau</td>
           <td>per ikat (~200gr)</td>
           <td>Rp 3.000</td>
-          <td><button class="btn-tambah">+ Tambah</button></td>
+          <td><button class="btn-tambah" data-nama="Bayam Hijau" data-harga="3000">+ Tambah</button></td>
         </tr>
         <tr>
           <td>🥕 Wortel</td>
           <td>per kg</td>
           <td>Rp 8.000</td>
-          <td><button class="btn-tambah">+ Tambah</button></td>
+          <td><button class="btn-tambah" data-nama="Wortel" data-harga="8000">+ Tambah</button></td>
         </tr>
         <tr>
           <td>🌿 Kangkung</td>
           <td>per ikat (~300gr)</td>
           <td>Rp 2.500</td>
-          <td><button class="btn-tambah">+ Tambah</button></td>
+          <td><button class="btn-tambah" data-nama="Kangkung" data-harga="2500">+ Tambah</button></td>
         </tr>
         <tr>
           <td>🍅 Tomat Merah</td>
           <td>per kg</td>
           <td>Rp 12.000</td>
-          <td><button class="btn-tambah">+ Tambah</button></td>
+          <td><button class="btn-tambah" data-nama="Tomat Merah" data-harga="12000">+ Tambah</button></td>
         </tr>
         <tr>
           <td>🌶️ Cabai Merah</td>
           <td>per ons</td>
           <td>Rp 5.000</td>
-          <td><button class="btn-tambah">+ Tambah</button></td>
+          <td><button class="btn-tambah" data-nama="Cabai Merah" data-harga="5000">+ Tambah</button></td>
         </tr>
       </tbody>
     </table>
@@ -157,7 +161,30 @@
     <p>&copy; 2025 Toko Sayur Bu Ani &mdash; Bogor, Jawa Barat</p>
     <p>Dibuat dengan <strong>HTML, CSS &amp; JavaScript</strong> 💚</p>
   </footer>
+  <!-- Overlay Keranjang -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  
+  <!-- Sidebar Keranjang -->
+  <div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>🛒 Keranjang Belanja</h3>
+      <button id="close-cart" class="btn-close-cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty">Keranjang masih kosong.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-price">Rp 0</span>
+      </div>
+      <button id="btn-checkout" class="tombol tombol-full btn-checkout" style="display: none;">Checkout Sekarang</button>
+      <div id="pesan-checkout-sukses" class="pesan-sukses-checkout" style="display: none;">
+        checkout berhasil dan akan diproses penjual Terimakasih Sudah Berlanja di Toko Sayur Kami
+      </div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
-
 </html>
